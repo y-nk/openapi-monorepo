@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:17
+    volumes:
+      - ./scripts/init-postgres.sh:/docker-entrypoint-initdb.d/init-postgres.sh
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 1s
+      timeout: 1s
+      retries: 600
+
+  redis:
+    image: redis:8-alpine
+    # Enable persistence
+    command: "--save 60 500 --appendonly yes --appendfsync everysec"
+    ports:
+      - 6379:6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 1s
+      retries: 600
+
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    restart: always
+    command: server --address ":9000" --console-address ":9001" /data/minio
+    ports:
+      - 9900:9000
+      - 9901:9001
+    environment:
+      MINIO_ROOT_USER: root
+      MINIO_ROOT_PASSWORD: password
+      MINIO_USE_HTTPS: false
+    healthcheck:
+      test: mc ready local
+      interval: 1s
+      timeout: 1s
+      retries: 600
+
+  lavinmq:
+    image: cloudamqp/lavinmq:2.0.0
+    restart: always
+    ports:
+      - 5672:5672
+      - 15672:15672
+    healthcheck:
+      test: lavinmqctl status
+      interval: 1s
+      timeout: 1s
+      retries: 600
+
+  maildev:
+    image: maildev/maildev
+    ports:
+      - 2525:1025
+      - 8080:1080
+    environment:
+      MAILDEV_INCOMING_USER: username
+      MAILDEV_INCOMING_PASS: password
+    healthcheck:
+      test: ["CMD", "wget", "-O -", "http://localhost:1080/healthz"]
+      interval: 1s
+      timeout: 1s
+      retries: 600

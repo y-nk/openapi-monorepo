@@ -1,0 +1,35 @@
+include:
+  - platform.yaml
+
+services:
+  svix:
+    image: svix/svix-server
+
+    environment:
+      WAIT_FOR: true
+      SVIX_DB_DSN: postgresql://postgres:postgres@postgres:5432/svix
+      SVIX_JWT_SECRET: 20535f793560f3e0baf67659a3be8938
+      SVIX_REDIS_DSN: redis://redis:6379
+      SVIX_QUEUE_TYPE: redis
+
+    ports:
+      - 8071:8071
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "set -e;",
+          "exec 3<>/dev/tcp/localhost/8071;",
+          "echo -e 'GET /api/v1/health HTTP/1.0\r\n\r\n' >&3;",
+          "head -n 1 <&3 | grep '200';",
+        ]
+      interval: 1s
+      timeout: 1s
+      retries: 600

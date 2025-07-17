@@ -1,0 +1,63 @@
+include:
+  - platform.yaml
+
+services:
+  stack-auth:
+    image: stackauth/server
+
+    environment:
+      # db
+      STACK_DATABASE_CONNECTION_STRING: postgresql://postgres:postgres@postgres:5432/stack-auth
+      STACK_DIRECT_DATABASE_CONNECTION_STRING: postgresql://postgres:postgres@postgres:5432/stack-auth
+      # config
+      STACK_SEED_INTERNAL_PROJECT_ALLOW_LOCALHOST: true
+      STACK_SEED_INTERNAL_PROJECT_SIGN_UP_ENABLED: false
+      STACK_SEED_INTERNAL_PROJECT_USER_EMAIL: developer@taskworld.com
+      STACK_SEED_INTERNAL_PROJECT_USER_PASSWORD: password
+      STACK_SEED_INTERNAL_PROJECT_USER_INTERNAL_ACCESS: true
+      STACK_SEED_INTERNAL_PROJECT_PUBLISHABLE_CLIENT_KEY: adc834b0003c79b37a78e14eab9ac563
+      STACK_SEED_INTERNAL_PROJECT_SECRET_SERVER_KEY: fbcbe25fc228aaf259f4604f12ee2f05
+      STACK_SEED_INTERNAL_PROJECT_SUPER_SECRET_ADMIN_KEY: 20363e296b0036ad7f0e70a60609645c
+      STACK_SERVER_SECRET: fb72475ea403962d3c10fbace27bf1b7
+      STACK_RUN_MIGRATIONS: true
+      STACK_RUN_SEED_SCRIPT: true
+      # urls
+      NEXT_PUBLIC_STACK_API_URL: http://localhost:8102
+      NEXT_PUBLIC_STACK_DASHBOARD_URL: http://localhost:8101
+      # emails
+      STACK_EMAIL_HOST: maildev
+      STACK_EMAIL_PORT: 1025
+      STACK_EMAIL_SECURE: false
+      STACK_EMAIL_USERNAME: username
+      STACK_EMAIL_PASSWORD: password
+      STACK_EMAIL_SENDER: noreply@taskworld.com
+      STACK_EMAILABLE_API_KEY: "" # https://github.com/stack-auth/stack-auth/pull/727
+      # webhooks
+      NEXT_PUBLIC_STACK_SVIX_SERVER_URL: http://localhost:8071
+      STACK_SVIX_API_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdml4LXNlcnZlciIsInN1YiI6Im9yZ18yM3JiOFlkR3FNVDBxSXpwZ0d3ZFhmSGlyTXUiLCJleHAiOjQ5MDY0MzkwNzUuNDU1LCJuYmYiOjE3NTA3NjU0NzUuNDU2fQ.GrwJ5Mqqv_oW_qtA2BxGf8m1z3nq8I7WGMzHyb2LSoE
+      STACK_SVIX_SERVER_URL: http://svix:8071
+
+    ports:
+      - 8101:8101
+      - 8102:8102
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      svix:
+        condition: service_healthy
+      maildev:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "set -e;",
+          "exec 3<>/dev/tcp/localhost/8102;",
+          "echo -e 'GET /health HTTP/1.0\r\n\r\n' >&3;",
+          "head -n 1 <&3 | grep '200';",
+        ]
+      interval: 1s
+      timeout: 1s
+      retries: 600

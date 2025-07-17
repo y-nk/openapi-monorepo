@@ -1,0 +1,5 @@
+{
+  "api": "pnpm --silent --filter=@acme/api start",
+  "stack": "pnpm --silent --filter=@acme/stack start",
+  "web": "pnpm --silent --filter=@acme/web start"
+}

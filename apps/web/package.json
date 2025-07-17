@@ -1,0 +1,31 @@
+{
+  "name": "@acme/web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@acme/api": "workspace:*",
+    "@acme/api-client": "workspace:*",
+    "@tanstack/react-query": "^5.81.2",
+    "@tanstack/react-query-devtools": "^5.81.2",
+    "react": "catalog:",
+    "react-dom": "^19.1.0",
+    "react-error-boundary": "^6.0.0",
+    "react-router": "^7.6.2"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "^0.78.3",
+    "@types/react": "catalog:",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.2",
+    "globals": "^16.2.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-watch-and-run": "^1.7.5",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}

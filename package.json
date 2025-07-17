@@ -1,0 +1,15 @@
+{
+  "name": "allgood",
+  "private": true,
+  "packageManager": "pnpm@10.10.0",
+  "scripts": {
+    "with-env": "dotenv -e .env",
+    "start": "pnpm -s with-env -- pnpm exec dev-mode stack='pnpm -s --filter=@acme/stack start' api='pnpm -s --filter=@acme/api start' client='pnpm -s --filter=@acme/api-client start' web='pnpm --silent --filter=@acme/web start'",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@acme/cli": "workspace:*",
+    "@biomejs/biome": "^2.0.5",
+    "dotenv-cli": "^8.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@acme/components",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@acme/services",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@golevelup/nestjs-rabbitmq": "^6.0.1",
+    "zod": "catalog:",
+    "zod-openapi": "^5.2.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/swagger": "^11.2.0",
+    "reflect-metadata": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/swagger": "^11.2.0",
+    "reflect-metadata": "catalog:"
+  }
+}
